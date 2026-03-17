@@ -80,7 +80,7 @@ async def process_image(
     suffix = path.suffix.lower()
     media = MEDIA_TYPES.get(suffix)
     if not media:
-        logger.warning("unsupported format", fname)
+        logger.warning("unsupported format: %s", fname)
         return []
 
     img = path.read_bytes()

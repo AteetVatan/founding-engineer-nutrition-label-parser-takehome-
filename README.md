@@ -4,6 +4,15 @@ Extracts structured nutrition data from product label images using PydanticAI + 
 
 Point it at a folder of label photos, get a normalised CSV.
 
+```mermaid
+flowchart TD
+    A[Image folder] --> B[Triage Agent]
+    B -- has_data = false --> Skip
+    B -- has_data = true --> D[Extraction Agent]
+    D -- "NutrientRow[]" --> E[Normaliser]
+    E --> F[CSV]
+```
+
 ## What I built
 
 The system runs as a two-agent pipeline. Triage first, then extract, normalise, and write to CSV.
