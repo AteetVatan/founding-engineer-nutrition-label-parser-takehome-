@@ -1,0 +1,17 @@
+[project]
+name = "nutrition"
+version = "0.1.0"
+description = "Extract structured nutrition data from product label images"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pandas>=3.0.1",
+    "pydantic-ai[google]>=1.69.0",
+    "python-dotenv>=1.2.2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.2",
+    "ruff>=0.15.6",
+]

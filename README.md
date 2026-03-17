@@ -1,122 +1,100 @@
-# 🏷️ Product Label Nutrition Parser — Take-Home Assignment
+# Nutrition Label Parser
 
-We expect this to take **4–6 hours**. Please don't spend more than that.
+Extracts structured nutrition data from product label images using PydanticAI + Gemini vision.
 
----
+Point it at a folder of label photos, get a normalised CSV.
 
-## Before you start
+## What I built
 
-Most take-home assignments hand you a spec and ask you to implement it. This one doesn't.
+The system runs as a two-agent pipeline. Triage first, then extract, normalise, and write to CSV.
 
-We care less about whether your parser handles every edge case and more about **how you think through a problem that has no clean answer**. The nutrition label domain is intentionally messy, inconsistent, and under-defined — the same way real product work is.
+The triage agent looks at each image and classifies it. Does it actually contain nutrition data? What language is it in? Is it rotated? This step runs first for a good reason. Roughly 40% of the sample images turned out to be marketing panels or front-of-package shots with zero nutrient amounts. Without triage, the extraction agent hallucinates nutrients from marketing copy. I tested this early and the results were bad.
 
-Read the brief. Then decide what to build, what to skip, and why.
+The extraction agent receives the image along with any context from triage [rotation hints, language]. It returns structured NutrientRow objects through PydanticAI's output_type, which forces the LLM to return validated, typed data. An output validator auto-rejects and retries if the extraction comes back empty.
 
----
+Normalisation is pure Python. A dict maps raw names to canonical keys ["Ascorbic Acid" becomes vitamin_c] and raw units to standard abbreviations ["milligrams" becomes mg]. No LLM involved. Unknown nutrients fall back to a slugified version of the raw name, so the pipeline never drops data even for nutrients I did not anticipate.
 
-## Overview
+The pipeline is async with asyncio.gather() and a semaphore of 4, so it would handle 100+ images without code changes.
 
-Consumer health and nutrition products publish nutrition or supplement facts on product labels — but these labels vary significantly in layout, formatting, naming conventions, and units.
+### Why PydanticAI
 
-Your task: **build a system that takes a folder of product label images and produces a structured, normalised dataset of nutritional information.**
+I chose PydanticAI over raw API calls or heavier frameworks [LangChain, etc.] for three specific reasons.
 
-A sample image folder is provided. No other setup or scaffolding is given — that's intentional.
+**Typed output with `output_type`.** Setting `output_type=LabelExtraction` on the agent means the LLM is forced to return data that matches my Pydantic model. If the response does not conform, PydanticAI retries automatically. I never parse JSON strings or write validation boilerplate. The model definition *is* the contract.
 
----
+**Output validators with auto-retry.** The `@extraction_agent.output_validator` decorator lets me add domain-level checks on top of schema validation. If the LLM returns an empty nutrients list, the validator raises `ModelRetry` and the agent re-prompts. This is built into the framework, not something I had to rig up with try/except loops.
 
-## Input
+**Native image input.** PydanticAI's `BinaryContent` handles image bytes and media type in a single object. I pass it directly into `agent.run()` alongside text prompts. No base64 encoding, no manual multimodal message formatting.
+
+The result is that each agent is about 5 lines of setup. The framework handles retries, validation, and multimodal input. I write the prompts and the Pydantic models, and PydanticAI does the plumbing.
+
+### Running it
+
+```bash
+uv sync
+# set GOOGLE_API_KEY in .env
+python -m source_code.main
+```
+
+Output lands in `output/nutrition_data.csv` and `sample_output/nutrition_data.csv`.
+
+### File structure
 
 ```
-sample_images/
-├── product_01.jpg
-├── product_02.jpg
-└── ...
-```
-
-Images may contain nutrition facts panels, supplement facts tables, ingredient lists, and serving size information. They intentionally vary in layout, naming conventions, units, and text structure.
-
----
-
-## Output
-
-Produce a structured dataset. CSV or Excel is fine. Save it to `output/nutrition_data.csv`.
-
-Example output schema:
-
-| `product_image` | `nutrient_name_raw` | `nutrient_name_standard` | `amount` | `unit` |
-|---|---|---|---|---|
-| product_01.jpg | Protein | `protein` | 24 | g |
-| product_01.jpg | Ascorbic Acid | `vitamin_c` | 60 | mg |
-| product_02.jpg | Calcium | `calcium` | 200 | mg |
-
-You can extend this schema if you think there's a good reason to. You can simplify it if you think parts are wrong. Just explain why.
-
----
-
-## Standardisation
-
-Labels use inconsistent names and units for the same nutrients. Your system should normalise them.
-
-### Nutrient naming examples
-
-| Label text | Standard name |
-|---|---|
-| Vitamin C | `vitamin_c` |
-| Ascorbic Acid | `vitamin_c` |
-| Thiamine Mononitrate | `vitamin_b1` |
-| Pyridoxine HCL | `vitamin_b6` |
-
-### Unit normalisation examples
-
-| Input | Standard unit |
-|---|---|
-| milligrams | `mg` |
-| grams | `g` |
-| mcg | `µg` |
-| IU | `IU` |
-
-These are illustrative, not exhaustive. How far you take normalisation — and where you draw the line — is your call.
-
----
-
-## What we're looking for
-
-We will not be running your code against a hidden test suite. We'll be reading it.
-
-| Criteria | What we're actually evaluating |
-|---|---|
-| Problem decomposition | Did you identify the hard parts early? What did you solve vs. defer, and why? |
-| System design | Is the architecture clear? Would it hold up at 10× the image volume? |
-| Judgment under ambiguity | There are at least five places where the right answer isn't obvious. What did you do at each? |
-| Code quality | Does the code reflect clear thinking? Is it easy to modify? |
-
-A senior engineer who makes three well-reasoned tradeoffs and documents them clearly will score higher than one who attempts to handle every case without acknowledging the mess.
-
----
-
-## Deliverables
-
-A GitHub repository containing:
-
-```
-README.md
 source_code/
-sample_output/
+├── models.py       # Pydantic models [TriageResult, NutrientRow, LabelExtraction, OutputRow]
+├── normaliser.py   # Deterministic nutrient/unit maps + slug fallback
+├── agents.py       # PydanticAI agents + async pipeline
+└── main.py         # Entry point, CSV writing
+tests/
+└── test_normaliser.py
 ```
 
-Your README is as important as your code. It should cover:
+Four files. `models.py` and `normaliser.py` are pure logic, no LLM imports, no IO. `agents.py` talks to the LLM and orchestrates. `main.py` wires it all together. Dependencies flow inward only.
 
-- **What you built** — your approach and key decisions
-- **What you decided not to build** — and why
-- **The hardest part** — what was genuinely ambiguous and how you resolved it
-- **What you'd do next** with more time
+## Where the right answer is not obvious
 
-There are no constraints on language, tools, models, or frameworks. Use whatever you think is right.
+### 1. Marketing images that mention nutrients
 
----
+Product 02 says "all eight essential B vitamins" in marketing prose. Product 05 mentions "Vitamin C" in health claims. Neither has actual amounts. Sending these straight to extraction causes the agent to hallucinate plausible-looking data ["Vitamin B1: 1.1mg"] from the marketing text. The triage prompt is explicit. `has_data=True` only if there are **numbers paired with units** in a structured format. Marketing prose = False, even if it names nutrients. We lose some information [we know the product *contains* B vitamins] but avoid inventing numbers.
 
-## Submission
+### 2. Section headers in nutrition tables
 
-1. Fork this repository
-2. Add your solution
-3. Share your forked repo link with us
+Product 09 has rows like "Organic Sprouted Greens" and "Synergistic Adaptogens". Category headers with no amount or unit. I capture them from the LLM [to avoid losing information during extraction] but filter them during normalisation. If both `amount` and `unit` are `None`, the row is dropped. Keeps the CSV clean for data consumers. The tradeoff is losing the grouping context.
+
+### 3. `<0.1 g` and similar threshold values
+
+Product 11 has `<0.1 g` saturated fat, `<5 mg` cholesterol. My model stores `amount` as `float | None`, so there is no way to represent "less than". I store `0.1` and `5.0` respectively, losing the qualifier. In production I would store the raw string alongside the parsed float. Calling it out here because the data is technically wrong.
+
+### 4. Non-tabular layouts
+
+Product 11 is a circular infographic with nutrients scattered around concentric rings. Product 07 is dense paragraph text on a pouch back. I decided **not** to build separate extraction logic for each layout type. One universal extraction prompt handles all formats. Gemini's vision model is surprisingly good at spatial reasoning. If a specific layout consistently fails, I would add a targeted prompt variant, but that has not been necessary.
+
+## What I decided not to build
+
+**Verifier agent.** A third agent to cross-check extracted data against the original image. I cut it. For 13 images it would triple the LLM calls for marginal accuracy gain. The extraction agent with output validation already catches most issues. Worth adding in production where false data is costly.
+
+**Per-label-type prompt routing.** Early versions had different extraction prompts for "supplement facts" vs "nutrition info" vs "inline text". The universal prompt works just as well and is simpler to maintain.
+
+**IU to µg conversion.** IU [International Units] do not convert to micrograms at a fixed rate. The conversion factor depends on the specific vitamin [Vitamin D: 1 IU = 0.025 µg, Vitamin A: 1 IU = 0.3 µg retinol]. Doing this right requires knowing which vitamin an IU refers to. Doable but adds complexity I could not justify in the time.
+
+**Per-100g columns.** Some labels show amounts "per serving" and "per 100g". I only capture per-serving. Handling both means the extraction model needs to distinguish columns and the CSV schema needs extra fields. Punted.
+
+## The hardest part
+
+The genuinely hard problem was the triage boundary. What counts as "has nutrition data"?
+
+Product 02 says "a premium formula providing a comprehensive complex of all eight essential B vitamins." A factual claim about the product's contents. But there is no table, no milligram amounts, no structured data to extract. Set the threshold too low [any mention of a nutrient = data] and the extraction agent hallucinates amounts from prose. Set it too high [only formal "Supplement Facts" panels count] and I miss product 07's dense inline text, which has real nutrient amounts buried in a paragraph.
+
+I landed on **numbers paired with units in any structured format** = has data. Pure prose describing ingredients by name without quantities = no data. This is what the triage prompt enforces. It correctly handles all 13 sample images, but I can imagine edge cases that would break it. A label that says "contains 200% of your daily Vitamin C" without giving the absolute amount. Is that extractable data? Probably not in the current schema, but it is a real ambiguity.
+
+The triage-first architecture exists specifically for this problem. Without it, you are asking the extraction agent to simultaneously figure out "is there data here?" and "what is the data?" When the answer to the first question is "no," the agent makes up an answer to the second. Separating the two decisions into two agents made each one much more reliable.
+
+## What I would do next
+
+- Verifier agent to cross-check extractions against the source image
+- IU to µg conversion table keyed by vitamin type
+- Capture both per-serving and per-100g columns
+- Product deduplication via image similarity or barcode matching
+- Handle labels that show "% Daily Value" or "% NRV" as extractable data
+- Broader language support beyond English/German

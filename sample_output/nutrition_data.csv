@@ -1,0 +1,108 @@
+product_image,nutrient_name_raw,nutrient_name_standard,amount,unit,serving_size
+product_01.png,Vitamin B12,vitamin_b12,1000.0,µg,2 Capsules
+product_01.png,Vitamin D3,vitamin_d3,50.0,µg,2 Capsules
+product_01.png,Lion's Mane,lion_s_mane,600.0,mg,2 Capsules
+product_01.png,Ashwagandha,ashwagandha,300.0,mg,2 Capsules
+product_01.png,L-Theanine,l_theanine,150.0,mg,2 Capsules
+product_01.png,Bacopa,bacopa,200.0,mg,2 Capsules
+product_01.png,Guarana,guarana,100.0,mg,2 Capsules
+product_01.png,Lion's Mane Mushroom Extract (Hericium erinaceus),lion_s_mane_mushroom_extract_hericium_erinaceus,600.0,mg,2 Capsules
+product_01.png,Ashwagandha KSM-669 Extract (Withania somnifera),ashwagandha_ksm_669_extract_withania_somnifera,300.0,mg,2 Capsules
+product_01.png,L-Theanine,l_theanine,150.0,mg,2 Capsules
+product_01.png,Bacopa Monnieri Extract (std. to 45% Bacocides),bacopa_monnieri_extract_std_to_45_bacocides,200.0,mg,2 Capsules
+product_01.png,Guarana Seed Extract (supplying 22mg Caffeine),guarana_seed_extract_supplying_22mg_caffeine,100.0,mg,2 Capsules
+product_01.png,Vitamin B12 (as Methylcobalamin),vitamin_b12_as_methylcobalamin,1000.0,µg,2 Capsules
+product_01.png,Vitamin D3 (as Cholecalciferol),vitamin_d3_as_cholecalciferol,2000.0,IU,2 Capsules
+product_03.png,Shiitake Mushroom,shiitake_mushroom,103.0,mg,1.5ml
+product_03.png,Maitake Mushroom,maitake_mushroom,94.0,mg,1.5ml
+product_03.png,Elderberry,elderberry,94.0,mg,1.5ml
+product_03.png,Ginger,ginger,50.0,mg,1.5ml
+product_03.png,Thyme,thyme,47.0,mg,1.5ml
+product_03.png,Vitamin C,vitamin_c,75.0,mg,1.5ml
+product_06.png,Calories,calories,30.0,,
+product_06.png,Fiber,fiber,2.0,g,
+product_06.png,Sugar,sugar,1.0,g,
+product_07.jpg,Vitamin D3,vitamin_d3,10.0,µg,1 capsule
+product_07.jpg,Vitamin E,vitamin_e,2.5,mg α-TE,1 capsule
+product_07.jpg,Vitamin C,vitamin_c,25.0,mg,1 capsule
+product_07.jpg,Thiamin (Vitamin B1),thiamin_vitamin_b1,0.7,mg,1 capsule
+product_07.jpg,Riboflavin (Vitamin B2),riboflavin_vitamin_b2,0.8,mg,1 capsule
+product_07.jpg,Niacin (as Niacinamide),niacin_as_niacinamide,5.0,mg,1 capsule
+product_07.jpg,Vitamin B6,vitamin_b6,1.4,mg,1 capsule
+product_07.jpg,Folic Acid (as Folate),folic_acid_as_folate,100.0,µg,1 capsule
+product_07.jpg,Vitamin B12 (as methylcobalamin),vitamin_b12_as_methylcobalamin,5.0,µg,1 capsule
+product_07.jpg,Biotin,biotin,75.0,µg,1 capsule
+product_07.jpg,Pantothenic Acid (Vitamin B5),pantothenic_acid_vitamin_b5,3.0,mg,1 capsule
+product_07.jpg,Vitamin K2 (as menaquinone-7),vitamin_k2_as_menaquinone_7,12.0,µg,1 capsule
+product_07.jpg,Iron,iron,4.2,mg,1 capsule
+product_07.jpg,Zinc,zinc,1.5,mg,1 capsule
+product_07.jpg,Copper,copper,250.0,µg,1 capsule
+product_07.jpg,Magnesium,magnesium,55.0,mg,1 capsule
+product_07.jpg,Manganese,manganese,0.3,mg,1 capsule
+product_07.jpg,Selenium,selenium,30.0,µg,1 capsule
+product_07.jpg,Chromium (GTF),chromium_gtf,30.0,µg,1 capsule
+product_07.jpg,Iodine,iodine,57.0,µg,1 capsule
+product_07.jpg,Molybdenum,molybdenum,15.0,µg,1 capsule
+product_07.jpg,Beta Carotene,beta_carotene,500.0,µg,1 capsule
+product_09.png,Energy,energy,84.0,kJ,1 scoop (6.54g)
+product_09.png,Energy,energy,20.0,kcal,1 scoop (6.54g)
+product_09.png,Carbohydrate,carbohydrate,4.0,g,1 scoop (6.54g)
+product_09.png,Of which sugars,of_which_sugars,1.0,g,1 scoop (6.54g)
+product_09.png,Salt,salt,0.0375,g,1 scoop (6.54g)
+product_09.png,Potassium,potassium,120.0,mg,1 scoop (6.54g)
+product_09.png,Calcium,calcium,30.0,mg,1 scoop (6.54g)
+product_09.png,Iron,iron,0.8,mg,1 scoop (6.54g)
+product_09.png,Organic Wheat Grass Powder (North America),organic_wheat_grass_powder_north_america,3000.0,mg,1 scoop (6.54g)
+product_09.png,Organic Alfalfa Leaf Powder (North America),organic_alfalfa_leaf_powder_north_america,1000.0,mg,1 scoop (6.54g)
+product_09.png,Matcha Tea Leaf Powder (Japan),matcha_tea_leaf_powder_japan,750.0,mg,1 scoop (6.54g)
+product_09.png,Tart Cherry Skin,tart_cherry_skin,250.0,mg,1 scoop (6.54g)
+product_09.png,Organic Jerusalem Artichoke Root Inulin,organic_jerusalem_artichoke_root_inulin,500.0,mg,1 scoop (6.54g)
+product_09.png,Chicory Root,chicory_root,500.0,mg,1 scoop (6.54g)
+product_09.png,Ashwagandha Root Extract (2.5% Withanolides),ashwagandha_root_extract_2_5_withanolides,200.0,mg,1 scoop (6.54g)
+product_09.png,"Rhodiola Root Extract (3% Rosavins, 2% Salidrosides)",rhodiola_root_extract_3_rosavins_2_salidrosides,100.0,mg,1 scoop (6.54g)
+product_10.png,Vitamin B12 (as Methylcobalamin),vitamin_b12_as_methylcobalamin,1000.0,µg,2 Capsules
+product_10.png,Vitamin D3 (as Cholecalciferol),vitamin_d3_as_cholecalciferol,2000.0,IU,2 Capsules
+product_10.png,Lion's Mane Mushroom Extract (Hericium erinaceus),lion_s_mane_mushroom_extract_hericium_erinaceus,600.0,mg,2 Capsules
+product_10.png,Ashwagandha KSM-66® Extract (Withania somnifera),ashwagandha_ksm_66_extract_withania_somnifera,300.0,mg,2 Capsules
+product_10.png,L-Theanine,l_theanine,150.0,mg,2 Capsules
+product_10.png,Bacopa Monnieri Extract (Std. to 45% Bacasides),bacopa_monnieri_extract_std_to_45_bacasides,200.0,mg,2 Capsules
+product_10.png,Guarana Seed Extract (Containing 22mg Caffeine),guarana_seed_extract_containing_22mg_caffeine,100.0,mg,2 Capsules
+product_10.png,Ginkgo Biloba 50:1 Extract (Equivalent to 6000mg Ginkgo Biloba),ginkgo_biloba_50_1_extract_equivalent_to_6000mg_ginkgo_biloba,120.0,mg,2 Capsules
+product_10.png,Choline Bitartrate,choline_bitartrate,50.0,mg,2 Capsules
+product_10.png,L-Tyrosine,l_tyrosine,50.0,mg,2 Capsules
+product_10.png,CoQ10,coq10,10.0,mg,2 Capsules
+product_10.png,Huperzine A,huperzine_a,200.0,µg,2 Capsules
+product_10.png,Black Pepper Extract,black_pepper_extract,5.0,mg,2 Capsules
+product_11.png,Energy,energy,42.0,kJ,1 Softgel (1.2g)
+product_11.png,Energy,energy,10.0,kcal,1 Softgel (1.2g)
+product_11.png,Total Fat,total_fat,1.1,g,1 Softgel (1.2g)
+product_11.png,Of which Saturates,of_which_saturates,0.1,g,1 Softgel (1.2g)
+product_11.png,Of which Monounsaturates,of_which_monounsaturates,0.1,g,1 Softgel (1.2g)
+product_11.png,Of which Polyunsaturates,of_which_polyunsaturates,0.1,g,1 Softgel (1.2g)
+product_11.png,Cholesterol,cholesterol,0.9,g,1 Softgel (1.2g)
+product_11.png,Salt,salt,5.0,mg,1 Softgel (1.2g)
+product_11.png,Salt,salt,0.01,g,1 Softgel (1.2g)
+product_11.png,Total Omega-3 Fatty Acids,total_omega_3_fatty_acids,900.0,mg,1 Softgel (1.2g)
+product_11.png,EPA (Eicosapentaenoic Acid) (rTG form),epa_eicosapentaenoic_acid_rtg_form,500.0,mg,1 Softgel (1.2g)
+product_11.png,DHA (Docosahexaenoic Acid) (rTG form),dha_docosahexaenoic_acid_rtg_form,250.0,mg,1 Softgel (1.2g)
+product_11.png,Other Omega-3s,other_omega_3s,150.0,mg,1 Softgel (1.2g)
+product_11.png,Vitamin E (as d-alpha tocopherol),vitamin_e_as_d_alpha_tocopherol,15.0,mg,1 Softgel (1.2g)
+product_11.png,Rosemary Extract (Rosmarinus officinalis),rosemary_extract_rosmarinus_officinalis,5.0,mg,1 Softgel (1.2g)
+product_12.png,Energy,energy,42.0,kJ,1 Softgel (1.2g)
+product_12.png,Energy,energy,10.0,kcal,1 Softgel (1.2g)
+product_12.png,Total Fat,total_fat,1.1,g,1 Softgel (1.2g)
+product_12.png,*Saturates,saturates,0.1,g,1 Softgel (1.2g)
+product_12.png,*Monounsaturates,monounsaturates,0.1,g,1 Softgel (1.2g)
+product_12.png,*Polyunsaturates,polyunsaturates,0.9,g,1 Softgel (1.2g)
+product_12.png,EPA (rTG form):,epa_rtg_form,500.0,mg,1 Softgel (1.2g)
+product_12.png,DHA (rTG form):,dha_rtg_form,250.0,mg,1 Softgel (1.2g)
+product_12.png,Total Omega-3 Fatty Acids,total_omega_3_fatty_acids,900.0,mg,1 Softgel (1.2g)
+product_12.png,Other Omega-3s,other_omega_3s,150.0,mg,1 Softgel (1.2g)
+product_12.png,Cholesterol,cholesterol,5.0,mg,1 Softgel (1.2g)
+product_12.png,Salt,salt,0.01,g,1 Softgel (1.2g)
+product_12.png,Vitamin E,vitamin_e,15.0,mg,1 Softgel (1.2g)
+product_12.png,Rosemary Extract (Rosmarinus officinalis),rosemary_extract_rosmarinus_officinalis,5.0,mg,1 Softgel (1.2g)
+product_13.png,Fischöl-Konzentrat,fisch_l_konzentrat,1000.0,mg,2 Kapseln
+product_13.png,davon EPA,davon_epa,330.0,mg,2 Kapseln
+product_13.png,davon DHA,davon_dha,220.0,mg,2 Kapseln
+product_13.png,Vitamin E,vitamin_e,5.0,mg,2 Kapseln
